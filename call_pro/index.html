@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Callback, Promise & Async/Await Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      color: #222;
+      padding: 20px;
+    }
+    h2 {
+      color: #007acc;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      background: #007acc;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 5px 0;
+    }
+    #output {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h2>Callback, Promise, and Async/Await Example</h2>
+
+  <button onclick="runExample()">Run Example</button>
+
+  <div id="output"></div>
+
+  <script>
+    const outputDiv = document.getElementById("output");
+
+    // Function that accepts a callback
+    function greetUser(name, callback) {
+      log("Processing...");
+      callback(name);
+    }
+
+    // Promise function
+    function checkNumber(num) {
+      return new Promise((resolve, reject) => {
+        if (num > 0) {
+          resolve("Positive number ✅");
+        } else {
+          reject("Not a positive number ❌");
+        }
+      });
+    }
+
+    // Async/Await function
+    async function validateNumber(num) {
+      try {
+        const message = await checkNumber(num);
+        log("Async/Await: " + message);
+      } catch (error) {
+        log("Async/Await Error: " + error);
+      }
+    }
+
+    // Helper to display messages
+    function log(message) {
+      outputDiv.innerHTML += message + "<br>";
+      console.log(message);
+    }
+
+    // Run all examples together
+    function runExample() {
+      outputDiv.innerHTML = ""; // clear previous output
+
+      // Callback example
+      greetUser("Hari", function(name) {
+        log("Hello, " + name + "! (from callback)");
+      });
+
+      // Promise with then/catch
+      checkNumber(5)
+        .then((msg) => log("Then: " + msg))
+        .catch((err) => log("Catch: " + err));
+
+      checkNumber(-3)
+        .then((msg) => log("Then: " + msg))
+        .catch((err) => log("Catch: " + err));
+
+      // Async/Await example
+      validateNumber(10);
+      validateNumber(-7);
+    }
+  </script>
+</body>
+</html>
